@@ -142,7 +142,7 @@
             <a href="https://arxiv.org/abs/2605.26104" target="_blank" rel="noopener">arXiv</a>
             <a href="https://github.com/KHU-VLL/EVIDENT" target="_blank" rel="noopener">Code</a>
             <a href="https://mreraser.github.io/EVIDENT_project_page/" target="_blank" rel="noopener">Project</a>
-            <a class="lb-open" href="assets/img/neurips2026-poster.jpg" data-caption="Presenting EVIDENT at NeurIPS 2026, Sydney">Poster</a>
+            <a class="lb-open" href="assets/img/evident-neurips2026-poster.jpg" data-caption="EVIDENT poster · NeurIPS 2026">Poster</a>
           </div>
         </div>
       </article>
@@ -261,11 +261,21 @@
       var lbImg = lb.querySelector('img');
       var lbCap = lb.querySelector('figcaption');
       var lastFocus = null;
-      function openLb(href, caption) {
+      function openLb(href, caption, pdf) {
         lastFocus = document.activeElement;
+        lb.classList.remove('zoomed');
         lbImg.src = href;
         lbImg.alt = caption || '';
-        lbCap.textContent = caption || '';
+        lbCap.textContent = (caption || '') + ' · Click image to zoom';
+        if (pdf) {
+          var link = document.createElement('a');
+          link.href = pdf;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = 'PDF';
+          lbCap.appendChild(document.createTextNode(' · '));
+          lbCap.appendChild(link);
+        }
         lb.hidden = false;
         requestAnimationFrame(function () { lb.classList.add('open'); });
         document.body.style.overflow = 'hidden';
@@ -280,10 +290,23 @@
       document.querySelectorAll('.lb-open').forEach(function (a) {
         a.addEventListener('click', function (e) {
           e.preventDefault();
-          openLb(a.getAttribute('href'), a.getAttribute('data-caption'));
+          openLb(a.getAttribute('href'), a.getAttribute('data-caption'), a.getAttribute('data-pdf'));
         });
       });
-      lb.addEventListener('click', function (e) { if (e.target !== lbImg) closeLb(); });
+      lb.addEventListener('click', function (e) {
+        if (e.target === lbImg) {
+          // Toggle between fit-to-screen and full resolution, keeping the clicked spot in view.
+          var r = lbImg.getBoundingClientRect();
+          var fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+          var zoomed = lb.classList.toggle('zoomed');
+          if (zoomed) {
+            lb.scrollLeft = fx * lbImg.offsetWidth - window.innerWidth / 2;
+            lb.scrollTop = fy * lbImg.offsetHeight - window.innerHeight / 2;
+          }
+          return;
+        }
+        if (e.target.tagName !== 'A') closeLb();
+      });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
     })();
   </script>
