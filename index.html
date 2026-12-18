@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jiwook Han</title>
   <meta name="author" content="Jiwook Han">
-  <meta name="description" content="Jiwook Han (한지욱) is an M.S. student at Kyung Hee University (VLLab) working on video understanding, object-centric learning, self-improving models, and world models.">
-  <meta name="keywords" content="Jiwook Han, 한지욱, Kyung Hee University, VLLab, video understanding, object-centric learning, world models, computer vision">
+  <meta name="description" content="Jiwook Han (한지욱) is an M.S. student at Kyung Hee University (VLLab) working on representation learning for robust generalization, video understanding, object-centric learning, and world models.">
+  <meta name="keywords" content="Jiwook Han, 한지욱, Kyung Hee University, VLLab, representation learning, domain generalization, video understanding, object-centric learning, world models, computer vision">
   <link rel="canonical" href="https://mreraser.github.io/">
   <meta name="google-site-verification" content="U3vLOKjrmiS8E7h13vo8l2JVcTXM1HbVoV5GjTJWT5Q">
 
   <!-- Link previews (Slack, KakaoTalk, LinkedIn, X) -->
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Jiwook Han">
-  <meta property="og:description" content="M.S. student at Kyung Hee University working on video understanding, object-centric learning, and world models.">
+  <meta property="og:description" content="M.S. student at Kyung Hee University working on representation learning for robust generalization, video understanding, and object-centric learning.">
   <meta property="og:url" content="https://mreraser.github.io/">
   <meta property="og:image" content="https://mreraser.github.io/assets/img/profile.jpg">
   <meta name="twitter:card" content="summary">
@@ -29,7 +29,7 @@
     "image": "https://mreraser.github.io/assets/img/profile.jpg",
     "jobTitle": "M.S. Student",
     "affiliation": { "@type": "CollegeOrUniversity", "name": "Kyung Hee University" },
-    "knowsAbout": ["Video Understanding", "Object-Centric Learning", "Self-Improving Models", "World Models"],
+    "knowsAbout": ["Representation Learning", "Domain Generalization", "Video Understanding", "Object-Centric Learning", "World Models"],
     "sameAs": [
       "https://www.linkedin.com/in/jiwookhan/",
       "https://github.com/mreraser"
@@ -59,8 +59,8 @@
         <a href="#about">About</a>
         <a href="#interests">Research</a>
         <a href="#publications">Publications</a>
+        <a href="#news">News</a>
         <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
       </nav>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -104,19 +104,22 @@
     <section id="interests" class="reveal">
       <h2 class="section-title"><span class="num">01</span>Research Interests</h2>
       <p class="lead">
-        My research interests lie in <strong>video understanding</strong>, <strong>object-centric learning</strong>,
-        and <strong>self-improving models</strong>. I am motivated by how humans acquire general world knowledge:
-        by reasoning over persistent entities rather than spurious correlations, and by continually learning from
-        self-generated experience. Specifically, I am interested in two questions: <em>what structured
-        representations allow video models to reason compositionally and transfer across domains</em>, and
-        <em>how models can keep acquiring knowledge from video without relying on human annotation</em>.
+        My research interests lie in <strong>representation learning for robust generalization</strong>, with a focus on
+        <strong>video understanding</strong> and <strong>object-centric learning</strong>. Humans rarely need to relearn a
+        concept when the scene, viewpoint, or visual style changes: what they learn is anchored to persistent entities and
+        how they interact, not to the surface statistics of where it was first seen. Current models, by contrast, often
+        latch onto spurious correlations of their training domain and break under distribution shift. I want to close this
+        gap at the level of representations, asking <em>what structure a representation must carry so that what a model
+        learns in one domain remains valid in another</em>. My recent work, EVIDENT, takes a step in this direction by
+        grounding MLLM adaptation in entity-level visual evidence for cross-domain video temporal grounding.
         I am also broadly interested in <strong>world models</strong> that learn through prediction in latent space.
       </p>
       <!-- Topic list hidden to keep the first screen compact; the terms are already bold above.
       <ul class="topics">
         <li>Video Understanding</li>
         <li>Object-Centric Learning</li>
-        <li>Self-Improving Models</li>
+        <li>Representation Learning</li>
+        <li>Domain Generalization</li>
         <li>World Models</li>
       </ul>
       -->
@@ -139,6 +142,7 @@
             <a href="https://arxiv.org/abs/2605.26104" target="_blank" rel="noopener">arXiv</a>
             <a href="https://github.com/KHU-VLL/EVIDENT" target="_blank" rel="noopener">Code</a>
             <a href="https://mreraser.github.io/EVIDENT_project_page/" target="_blank" rel="noopener">Project</a>
+            <a class="lb-open" href="assets/img/neurips2026-poster.jpg" data-caption="Presenting EVIDENT at NeurIPS 2026, Sydney">Poster</a>
           </div>
         </div>
       </article>
@@ -159,9 +163,25 @@
       </article>
     </section>
 
+    <!-- ============ News ============ -->
+    <section id="news" class="reveal">
+      <h2 class="section-title"><span class="num">03</span>News</h2>
+      <ol class="timeline news">
+        <li>
+          <span class="when">Dec 2026</span>
+          <div class="what">
+            <p class="t-title">Presented <a href="https://mreraser.github.io/EVIDENT_project_page/" target="_blank" rel="noopener">EVIDENT</a> at NeurIPS 2026 in Sydney 🇦🇺</p>
+            <a class="news-photo lb-open" href="assets/img/neurips2026-poster.jpg" data-caption="Presenting EVIDENT at NeurIPS 2026, Sydney">
+              <img src="assets/img/neurips2026-poster-thumb.jpg" alt="Jiwook Han standing next to the EVIDENT poster at NeurIPS 2026" width="480" height="375" loading="lazy">
+            </a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
     <!-- ============ Education ============ -->
     <section id="education" class="reveal">
-      <h2 class="section-title"><span class="num">03</span>Education</h2>
+      <h2 class="section-title"><span class="num">04</span>Education</h2>
       <ol class="timeline">
         <li>
           <span class="when">2026 – Present</span>
@@ -182,36 +202,17 @@
       </ol>
     </section>
 
-    <!-- ============ Experience ============ -->
-    <section id="experience" class="reveal">
-      <h2 class="section-title"><span class="num">04</span>Experience</h2>
-      <ol class="timeline">
-        <li>
-          <span class="when">2026 – Present</span>
-          <div class="what">
-            <p class="t-title">Graduate Researcher</p>
-            <p class="t-org"><a href="https://vll.khu.ac.kr" target="_blank" rel="noopener">VLLab</a>, Kyung Hee University</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2024</span>
-          <div class="what">
-            <p class="t-title">Open-Source Contributor <span class="award">Special Award</span></p>
-            <p class="t-org">OSSCA · Hugging Face 🤗</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2024</span>
-          <div class="what">
-            <p class="t-title">Machine Learning Bootcamp</p>
-            <p class="t-org">Google for Developers</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <footer>Jiwook Han · Updated October 2026</footer>
+    <footer>Jiwook Han · Updated December 2026</footer>
   </main>
+
+  <!-- Photo lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lb-close" type="button" aria-label="Close">&times;</button>
+    <figure>
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+  </div>
 
   <script>
     (function () {
@@ -254,6 +255,36 @@
       window.addEventListener('scroll', updateActive, { passive: true });
       window.addEventListener('resize', updateActive);
       updateActive();
+
+      // Lightbox: open photos in an overlay; close on backdrop click, × or Esc.
+      var lb = document.getElementById('lightbox');
+      var lbImg = lb.querySelector('img');
+      var lbCap = lb.querySelector('figcaption');
+      var lastFocus = null;
+      function openLb(href, caption) {
+        lastFocus = document.activeElement;
+        lbImg.src = href;
+        lbImg.alt = caption || '';
+        lbCap.textContent = caption || '';
+        lb.hidden = false;
+        requestAnimationFrame(function () { lb.classList.add('open'); });
+        document.body.style.overflow = 'hidden';
+        lb.querySelector('.lb-close').focus();
+      }
+      function closeLb() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(function () { lb.hidden = true; }, 200);
+        if (lastFocus) lastFocus.focus();
+      }
+      document.querySelectorAll('.lb-open').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          openLb(a.getAttribute('href'), a.getAttribute('data-caption'));
+        });
+      });
+      lb.addEventListener('click', function (e) { if (e.target !== lbImg) closeLb(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
     })();
   </script>
 </body>
